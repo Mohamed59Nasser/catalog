@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" role="img" aria-label="Demo detail photo">
+  <rect width="600" height="600" fill="hsl(210 20% 92%)"/>
+  <rect x="60" y="60" width="480" height="480" rx="30" fill="hsl(210 18% 82%)"/>
+  <rect x="150" y="150" width="300" height="300" rx="24" fill="none" stroke="hsl(210 16% 52%)" stroke-width="12"/><path d="M150 380l120-110 80 70 100-90" fill="none" stroke="hsl(210 16% 52%)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
