@@ -205,8 +205,15 @@
       html += '<div class="links">';
       for (var m = 0; m < p.videos.length; m++) {
         var v = p.videos[m];
-        html += '<a class="btn btn--ghost" href="' + esc(v.url) + '" target="_blank" rel="noopener">' +
-          '<span class="btn__icon">▶</span>' + esc(pick(v.label) || v.url) + "</a>";
+        var vlabel = pick(v.label) || pick(v.desc) || t("videos");
+        var vdesc = pick(v.desc);
+        html += '<a class="vitem" href="' + esc(v.url) + '" target="_blank" rel="noopener">' +
+          '<span class="vitem__play" aria-hidden="true">▶</span>' +
+          '<span class="vitem__text">' +
+            '<span class="vitem__label">' + esc(vlabel) + "</span>" +
+            (vdesc ? '<span class="vitem__desc">' + esc(vdesc) + "</span>" : "") +
+          "</span>" +
+        "</a>";
       }
       html += "</div>";
     } else {
