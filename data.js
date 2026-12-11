@@ -10,7 +10,8 @@
    photos   : صور المنتج (أول صورة هي اللي بتظهر كبيرة)
    pdfs     : ملفات للتحميل — label اسم الملف و file مسار الملف
               (مثال لمسار جوه فولدر: "files/اسم-المنتج/spec.pdf")
-   videos   : لينكات فيديو — label اسم الفيديو و url اللينك (يوتيوب غير معلن مثلًا)
+   videos   : لينكات فيديو — label اسم الفيديو، desc سطر وصف (اختياري)،
+              و url اللينك (يوتيوب غير معلن أو لينك جوجل درايف)
    ============================================================ */
 
 window.CATALOG = {
@@ -37,7 +38,14 @@ window.CATALOG = {
         { label: { ar: "ملف المواصفات (مثال)", en: "Spec sheet (example)" }, file: "sample-spec.pdf" }
       ],
       videos: [
-        { label: { ar: "فيديو المنتج (مثال)", en: "Product video (example)" }, url: "https://example.com/video" }
+        {
+          label: { ar: "فيديو المنتج (مثال)", en: "Product video (example)" },
+          desc: {
+            ar: "سطر وصف قصير للفيديو — بيظهر تحت الاسم.",
+            en: "A short line describing the video — shown under its name."
+          },
+          url: "https://example.com/video"
+        }
       ]
     }
   ]
