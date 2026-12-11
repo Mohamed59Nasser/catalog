@@ -31,7 +31,8 @@
       noVideo: "لسه مفيش فيديو للمنتج ده.",
       notFound: "المنتج ده مش موجود.",
       lang: "EN",
-      wa: "كلمني على واتساب"
+      wa: "كلمني على واتساب",
+      heroSub: "كل المنتجات في مكان واحد."
     },
     en: {
       brand: "Catalog",
@@ -47,7 +48,8 @@
       noVideo: "No video for this product yet.",
       notFound: "That product was not found.",
       lang: "ع",
-      wa: "Message on WhatsApp"
+      wa: "Message on WhatsApp",
+      heroSub: "Every product in one place."
     }
   };
 
@@ -111,7 +113,53 @@
   function render() {
     var page = document.body.getAttribute("data-page");
     if (page === "product") renderProduct();
+    else if (page === "list") renderList();
     else renderIndex();
+  }
+
+  function renderList() {
+    var list = document.getElementById("list");
+    var emptyEl = document.getElementById("empty");
+    var qEl = document.getElementById("q");
+    var countEl = document.getElementById("count");
+    var subEl = document.getElementById("heroSub");
+    var q = qEl ? qEl.value.trim().toLowerCase() : "";
+    if (!list) return;
+    if (subEl) subEl.textContent = t("heroSub");
+
+    if (!PRODUCTS.length) {
+      list.innerHTML = "";
+      emptyEl.textContent = t("noProducts");
+      emptyEl.hidden = false;
+      if (countEl) countEl.textContent = "";
+      return;
+    }
+
+    var html = "";
+    var shown = 0;
+    var chev = lang === "ar" ? "\u2039" : "\u203a";
+    for (var i = 0; i < PRODUCTS.length; i++) {
+      var p = PRODUCTS[i];
+      var name = pick(p.name);
+      var desc = pick(p.desc);
+      var hay = (name + " " + desc + " " + (p.id || "")).toLowerCase();
+      if (q && hay.indexOf(q) === -1) continue;
+      shown++;
+      html +=
+        '<a class="row" href="product.html?id=' + encodeURIComponent(p.id) + '">' +
+          '<span class="row__thumb"><img src="' + esc(p.cover || "placeholder.svg") + '" alt="' + esc(name) + '" loading="lazy" width="144" height="144"></span>' +
+          '<span class="row__body">' +
+            '<span class="row__name">' + esc(name) + "</span>" +
+            (desc ? '<span class="row__desc">' + esc(desc) + "</span>" : "") +
+          "</span>" +
+          '<span class="row__go" aria-hidden="true">' + chev + "</span>" +
+        "</a>";
+    }
+    list.innerHTML = html;
+    emptyEl.textContent = t("noResults");
+    emptyEl.hidden = shown > 0;
+    if (countEl) countEl.textContent = lang === "ar" ? shown + " منتج" : shown + " products";
+    document.title = ((DATA.brand && pick(DATA.brand)) || t("brand")) + " — " + t("title");
   }
 
   function renderIndex() {
@@ -252,9 +300,8 @@
     var qEl = document.getElementById("q");
     if (qEl) {
       qEl.addEventListener("input", function () {
-        var emptyEl = document.getElementById("empty");
         var keep = qEl.value;
-        renderIndex();
+        render();
         qEl.value = keep;
       });
     }
