@@ -29,8 +29,8 @@ window.CATALOG = {
       name: { ar: "كرسي مكتب — موديل A1", en: "Office chair — model A1" },
       desc: { ar: "كرسي دوار بظهر قماشي ومسند يد.", en: "Swivel chair with a fabric back and armrests." },
       note: { ar: "منتج تجريبي — للتوضيح فقط، مش منتج حقيقي.", en: "Demo product — for illustration only, not a real product." },
-      cover: "img/demo-01.svg",
-      photos: ["img/demo-01.svg", "img/photo-a.svg", "img/photo-b.svg"],
+      cover: "demo-01.svg",
+      photos: ["demo-01.svg", "photo-a.svg", "photo-b.svg"],
       pdfs: [
         { label: { ar: "ملف المواصفات", en: "Spec sheet" }, file: "sample-spec.pdf" },
         { label: { ar: "ملف الأبعاد", en: "Dimensions" }, file: "sample-spec.pdf" }
@@ -48,8 +48,8 @@ window.CATALOG = {
       name: { ar: "طاولة قهوة — موديل B2", en: "Coffee table — model B2" },
       desc: { ar: "طاولة خشب بمستوى واحد وأرجل معدنية.", en: "Wood table with one shelf and metal legs." },
       note: { ar: "منتج تجريبي — للتوضيح فقط، مش منتج حقيقي.", en: "Demo product — for illustration only, not a real product." },
-      cover: "img/demo-02.svg",
-      photos: ["img/demo-02.svg", "img/photo-a.svg", "img/photo-b.svg"],
+      cover: "demo-02.svg",
+      photos: ["demo-02.svg", "photo-a.svg", "photo-b.svg"],
       pdfs: [
         { label: { ar: "ملف المواصفات", en: "Spec sheet" }, file: "sample-spec.pdf" }
       ],
@@ -66,8 +66,8 @@ window.CATALOG = {
       name: { ar: "لمبة مكتب LED — موديل C3", en: "LED desk lamp — model C3" },
       desc: { ar: "لمبة بتتظبط وثلاث درجات إضاءة.", en: "Adjustable lamp with three brightness levels." },
       note: { ar: "منتج تجريبي — للتوضيح فقط، مش منتج حقيقي.", en: "Demo product — for illustration only, not a real product." },
-      cover: "img/demo-03.svg",
-      photos: ["img/demo-03.svg", "img/photo-a.svg", "img/photo-b.svg"],
+      cover: "demo-03.svg",
+      photos: ["demo-03.svg", "photo-a.svg", "photo-b.svg"],
       pdfs: [
         { label: { ar: "ملف المواصفات", en: "Spec sheet" }, file: "sample-spec.pdf" },
         { label: { ar: "ملف الأبعاد", en: "Dimensions" }, file: "sample-spec.pdf" }
@@ -90,8 +90,8 @@ window.CATALOG = {
       name: { ar: "رف حائط — موديل D4", en: "Wall shelf — model D4" },
       desc: { ar: "رف خشبي بمقاسين مع مسامير تثبيت.", en: "Wooden shelf in two sizes with mounting screws." },
       note: { ar: "منتج تجريبي — للتوضيح فقط، مش منتج حقيقي.", en: "Demo product — for illustration only, not a real product." },
-      cover: "img/demo-04.svg",
-      photos: ["img/demo-04.svg", "img/photo-a.svg", "img/photo-b.svg"],
+      cover: "demo-04.svg",
+      photos: ["demo-04.svg", "photo-a.svg", "photo-b.svg"],
       pdfs: [
         { label: { ar: "ملف المواصفات", en: "Spec sheet" }, file: "sample-spec.pdf" }
       ],
@@ -108,8 +108,8 @@ window.CATALOG = {
       name: { ar: "سجادة — موديل E5", en: "Rug — model E5" },
       desc: { ar: "سجادة بمقاسات مختلفة وخامة ناعمة.", en: "Rug in several sizes with a soft pile." },
       note: { ar: "منتج تجريبي — للتوضيح فقط، مش منتج حقيقي.", en: "Demo product — for illustration only, not a real product." },
-      cover: "img/demo-05.svg",
-      photos: ["img/demo-05.svg", "img/photo-a.svg", "img/photo-b.svg"],
+      cover: "demo-05.svg",
+      photos: ["demo-05.svg", "photo-a.svg", "photo-b.svg"],
       pdfs: [
         { label: { ar: "ملف المواصفات", en: "Spec sheet" }, file: "sample-spec.pdf" },
         { label: { ar: "ملف الأبعاد", en: "Dimensions" }, file: "sample-spec.pdf" }
@@ -127,8 +127,8 @@ window.CATALOG = {
       name: { ar: "مرآة دائرية — موديل F6", en: "Round mirror — model F6" },
       desc: { ar: "مرآة بإطار معدني رفيع.", en: "Mirror with a slim metal frame." },
       note: { ar: "منتج تجريبي — للتوضيح فقط، مش منتج حقيقي.", en: "Demo product — for illustration only, not a real product." },
-      cover: "img/demo-06.svg",
-      photos: ["img/demo-06.svg", "img/photo-a.svg", "img/photo-b.svg"],
+      cover: "demo-06.svg",
+      photos: ["demo-06.svg", "photo-a.svg", "photo-b.svg"],
       pdfs: [
         { label: { ar: "ملف المواصفات", en: "Spec sheet" }, file: "sample-spec.pdf" }
       ],
@@ -150,8 +150,8 @@ window.CATALOG = {
       name: { ar: "مكتب دراسة — موديل G7", en: "Study desk — model G7" },
       desc: { ar: "مكتب بدرج جانبي ورف تحت المكتب.", en: "Desk with a side drawer and a shelf underneath." },
       note: { ar: "منتج تجريبي — للتوضيح فقط، مش منتج حقيقي.", en: "Demo product — for illustration only, not a real product." },
-      cover: "img/demo-07.svg",
-      photos: ["img/demo-07.svg", "img/photo-a.svg", "img/photo-b.svg"],
+      cover: "demo-07.svg",
+      photos: ["demo-07.svg", "photo-a.svg", "photo-b.svg"],
       pdfs: [
         { label: { ar: "ملف المواصفات", en: "Spec sheet" }, file: "sample-spec.pdf" },
         { label: { ar: "ملف الأبعاد", en: "Dimensions" }, file: "sample-spec.pdf" }
@@ -169,8 +169,8 @@ window.CATALOG = {
       name: { ar: "كرسي بلاستيك — موديل H8", en: "Plastic chair — model H8" },
       desc: { ar: "كرسي بلاستيك خفيف سهل النقل.", en: "Light plastic chair that is easy to move." },
       note: { ar: "منتج تجريبي — للتوضيح فقط، مش منتج حقيقي.", en: "Demo product — for illustration only, not a real product." },
-      cover: "img/demo-08.svg",
-      photos: ["img/demo-08.svg", "img/photo-a.svg", "img/photo-b.svg"],
+      cover: "demo-08.svg",
+      photos: ["demo-08.svg", "photo-a.svg", "photo-b.svg"],
       pdfs: [
         { label: { ar: "ملف المواصفات", en: "Spec sheet" }, file: "sample-spec.pdf" }
       ],
@@ -187,8 +187,8 @@ window.CATALOG = {
       name: { ar: "ستاند موبايل — موديل J9", en: "Phone stand — model J9" },
       desc: { ar: "ستاند معدني بيتظبط على أكتر من زاوية.", en: "Metal stand that adjusts to several angles." },
       note: { ar: "منتج تجريبي — للتوضيح فقط، مش منتج حقيقي.", en: "Demo product — for illustration only, not a real product." },
-      cover: "img/demo-09.svg",
-      photos: ["img/demo-09.svg", "img/photo-a.svg", "img/photo-b.svg"],
+      cover: "demo-09.svg",
+      photos: ["demo-09.svg", "photo-a.svg", "photo-b.svg"],
       pdfs: [
         { label: { ar: "ملف المواصفات", en: "Spec sheet" }, file: "sample-spec.pdf" },
         { label: { ar: "ملف الأبعاد", en: "Dimensions" }, file: "sample-spec.pdf" }
@@ -211,8 +211,8 @@ window.CATALOG = {
       name: { ar: "صندوق تخزين — موديل K10", en: "Storage box — model K10" },
       desc: { ar: "صندوق بغطاء متوفر بمقاسين.", en: "Box with a lid, available in two sizes." },
       note: { ar: "منتج تجريبي — للتوضيح فقط، مش منتج حقيقي.", en: "Demo product — for illustration only, not a real product." },
-      cover: "img/demo-10.svg",
-      photos: ["img/demo-10.svg", "img/photo-a.svg", "img/photo-b.svg"],
+      cover: "demo-10.svg",
+      photos: ["demo-10.svg", "photo-a.svg", "photo-b.svg"],
       pdfs: [
         { label: { ar: "ملف المواصفات", en: "Spec sheet" }, file: "sample-spec.pdf" }
       ],
@@ -229,8 +229,8 @@ window.CATALOG = {
       name: { ar: "مروحة مكتب — موديل L11", en: "Desk fan — model L11" },
       desc: { ar: "مروحة مكتب بثلاث سرعات.", en: "Desk fan with three speeds." },
       note: { ar: "منتج تجريبي — للتوضيح فقط، مش منتج حقيقي.", en: "Demo product — for illustration only, not a real product." },
-      cover: "img/demo-11.svg",
-      photos: ["img/demo-11.svg", "img/photo-a.svg", "img/photo-b.svg"],
+      cover: "demo-11.svg",
+      photos: ["demo-11.svg", "photo-a.svg", "photo-b.svg"],
       pdfs: [
         { label: { ar: "ملف المواصفات", en: "Spec sheet" }, file: "sample-spec.pdf" },
         { label: { ar: "ملف الأبعاد", en: "Dimensions" }, file: "sample-spec.pdf" }
@@ -248,8 +248,8 @@ window.CATALOG = {
       name: { ar: "طقم أدراج — موديل M12", en: "Drawer set — model M12" },
       desc: { ar: "طقم أدراج بيتجمع فوق بعضه.", en: "Stackable drawer set." },
       note: { ar: "منتج تجريبي — للتوضيح فقط، مش منتج حقيقي.", en: "Demo product — for illustration only, not a real product." },
-      cover: "img/demo-12.svg",
-      photos: ["img/demo-12.svg", "img/photo-a.svg", "img/photo-b.svg"],
+      cover: "demo-12.svg",
+      photos: ["demo-12.svg", "photo-a.svg", "photo-b.svg"],
       pdfs: [
         { label: { ar: "ملف المواصفات", en: "Spec sheet" }, file: "sample-spec.pdf" }
       ],
