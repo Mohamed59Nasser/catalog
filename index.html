@@ -9,22 +9,26 @@
 <title>الكتالوج</title>
 <link rel="stylesheet" href="styles.css">
 </head>
-<body data-page="index">
-<header class="top">
-  <div class="wrap top__in">
-    <a class="brand" href="index.html" id="brand">الكتالوج</a>
-    <button class="lang" id="langBtn" type="button">EN</button>
-  </div>
-</header>
-<main class="wrap">
-  <h1 class="page-title" data-i18n="title">المنتجات</h1>
-  <div class="search">
-    <input id="q" type="search" autocomplete="off" placeholder="ابحث عن منتج…" data-i18n-ph="search">
-  </div>
-  <div class="grid" id="grid"></div>
-  <p class="empty" id="empty" hidden></p>
-</main>
-<footer class="wrap foot" id="foot"></footer>
+<body data-page="home">
+<div id="gate" class="gate">
+  <form class="gate__box" id="gateForm">
+    <div class="gate__brand" id="gateBrand">الكتالوج</div>
+    <p class="gate__hint" id="gateHint">اكتب الكود للدخول</p>
+    <input id="gateInput" class="gate__input" type="password" inputmode="numeric" autocomplete="off" aria-label="code">
+    <button class="btn gate__btn" type="submit" id="gateBtn">دخول</button>
+    <p class="gate__err" id="gateErr" hidden></p>
+  </form>
+</div>
+<div id="app" hidden>
+  <header class="top">
+    <div class="wrap top__in">
+      <a class="brand" href="index.html" id="brand">الكتالوج</a>
+      <button class="lang" id="langBtn" type="button">EN</button>
+    </div>
+  </header>
+  <main class="wrap" id="view"></main>
+  <footer class="wrap foot" id="foot"></footer>
+</div>
 <script src="data.js"></script>
 <script src="app.js"></script>
 </body>
