@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>الكتالوج</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="section">
+<div id="gate" class="gate">
+  <form class="gate__box" id="gateForm">
+    <div class="gate__brand" id="gateBrand">الكتالوج</div>
+    <p class="gate__hint" id="gateHint">اكتب الكود للدخول</p>
+    <input id="gateInput" class="gate__input" type="password" inputmode="numeric" autocomplete="off" aria-label="code">
+    <button class="btn gate__btn" type="submit" id="gateBtn">دخول</button>
+    <p class="gate__err" id="gateErr" hidden></p>
+  </form>
+</div>
+<div id="app" hidden>
+  <header class="top">
+    <div class="wrap top__in">
+      <a class="brand" href="index.html" id="brand">الكتالوج</a>
+      <button class="lang" id="langBtn" type="button">EN</button>
+    </div>
+  </header>
+  <main class="wrap" id="view"></main>
+  <footer class="wrap foot" id="foot"></footer>
+</div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
