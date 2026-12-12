@@ -1,270 +1,559 @@
 /* ============================================================
    بيانات الكتالوج — كل حاجة بتتعدل من هنا وبس.
-   عشان تضيف منتج: انسخ أي منتج من اللي تحت وغيّر القيم.
 
-   id       : اسم قصير بالإنجليزي بدون مسافات (بيظهر في لينك المنتج)
-   name     : اسم المنتج   (ar عربي / en إنجليزي)
-   desc     : وصف قصير     (اختياري)
-   note     : تنبيه يظهر فوق صور المنتج (اختياري)
-   cover    : صورة الغلاف
-   photos   : صور المنتج (أول صورة هي اللي بتظهر كبيرة)
-   pdfs     : ملفات للتحميل — label اسم الملف و file مسار الملف
-              (مثال لمسار جوه فولدر: "files/اسم-المنتج/spec.pdf")
-   videos   : لينكات فيديو — label اسم الفيديو، desc سطر وصف (اختياري)،
-              و url اللينك (يوتيوب غير معلن أو لينك جوجل درايف)
+   passcode : الكود اللي بيفتح الموقع. غيّره لأي حاجة تحبها.
+   sections : الأقسام الأربعة. كل قسم فيه packages،
+              وكل باكدج فيه items.
+   item     : الاسم + السعر + الوصف + الملفات + الصور + المحاضرات
+   payments : طرق الدفع — label الاسم، type "pdf" أو "link"، url اللينك أو الملف
 
-   المنتجات اللي تحت كلها تجريبية (demo-01 … demo-12) عشان تشوف شكل
-   الموقع لما يبقى فيه منتجات كتير. امسحها كلها وأضف منتجاتك الحقيقية.
+   ملاحظة: كل اللي تحت تجريبي (أسماء وأسعار وصور للتوضيح).
    ============================================================ */
 
 window.CATALOG = {
   brand: { ar: "الكتالوج", en: "Catalog" },
 
-  /* لو عايز يظهر رقم واتساب في آخر الصفحة: حط الرقم بكود الدولة بدون + */
-  contact: { whatsapp: "" },
+  passcode: "2468",
 
-  products: [
+  demoNote: {
+    ar: "نسخة تجريبية — الأسماء والأسعار والصور والمحاضرات كلها للتوضيح فقط.",
+    en: "Demo build — names, prices, photos and lectures are placeholders only."
+  },
+
+  sections: [
     {
-      id: "demo-01",
-      name: { ar: "كرسي مكتب — موديل A1", en: "Office chair — model A1" },
-      desc: { ar: "كرسي دوار بظهر قماشي ومسند يد.", en: "Swivel chair with a fabric back and armrests." },
-      note: { ar: "منتج تجريبي — للتوضيح فقط، مش منتج حقيقي.", en: "Demo product — for illustration only, not a real product." },
-      cover: "demo-01.svg",
-      photos: ["demo-01.svg", "photo-a.svg", "photo-b.svg"],
-      pdfs: [
-        { label: { ar: "ملف المواصفات", en: "Spec sheet" }, file: "sample-spec.pdf" },
-        { label: { ar: "ملف الأبعاد", en: "Dimensions" }, file: "sample-spec.pdf" }
-      ],
-      videos: [
+      id: "electrical",
+      name: { ar: "كهرباء", en: "Electrical" },
+      packages: [
+      {
+        id: "full-electrical",
+        name: { ar: "باكدج الكهرباء الشاملة", en: "Full electrical package" },
+        items: [
         {
-          label: { ar: "فيديو المنتج", en: "Product video" },
-          desc: { ar: "فيديو قصير يوضح المنتج من أكتر من زاوية.", en: "A short clip showing the product from a few angles." },
-          url: "https://example.com/video"
-        }
-      ]
-    },
-    {
-      id: "demo-02",
-      name: { ar: "طاولة قهوة — موديل B2", en: "Coffee table — model B2" },
-      desc: { ar: "طاولة خشب بمستوى واحد وأرجل معدنية.", en: "Wood table with one shelf and metal legs." },
-      note: { ar: "منتج تجريبي — للتوضيح فقط، مش منتج حقيقي.", en: "Demo product — for illustration only, not a real product." },
-      cover: "demo-02.svg",
-      photos: ["demo-02.svg", "photo-a.svg", "photo-b.svg"],
-      pdfs: [
+          id: "lighting",
+          name: { ar: "لايتنج", en: "Lighting" },
+          price: 1200,
+          desc: { ar: "توريد وتركيب وحدات الإضاءة الداخلية والخارجية.", en: "Supply and install indoor and outdoor lighting." },
+          pdfs: [
         { label: { ar: "ملف المواصفات", en: "Spec sheet" }, file: "sample-spec.pdf" }
-      ],
-      videos: [
+          ],
+          testimonials: ["testi-02.svg", "testi-03.svg"],
+          photos: ["demo-03.svg", "demo-04.svg", "demo-05.svg", "demo-06.svg"],
+          lectures: [
         {
-          label: { ar: "فيديو المنتج", en: "Product video" },
-          desc: { ar: "فيديو قصير يوضح المنتج من أكتر من زاوية.", en: "A short clip showing the product from a few angles." },
-          url: "https://example.com/video"
+          label: { ar: "محاضرة تعريفية", en: "Intro lecture" },
+          desc: { ar: "شرح مختصر للمحتوى.", en: "A short walkthrough of the content." },
+          url: "https://example.com/lecture"
         }
-      ]
-    },
-    {
-      id: "demo-03",
-      name: { ar: "لمبة مكتب LED — موديل C3", en: "LED desk lamp — model C3" },
-      desc: { ar: "لمبة بتتظبط وثلاث درجات إضاءة.", en: "Adjustable lamp with three brightness levels." },
-      note: { ar: "منتج تجريبي — للتوضيح فقط، مش منتج حقيقي.", en: "Demo product — for illustration only, not a real product." },
-      cover: "demo-03.svg",
-      photos: ["demo-03.svg", "photo-a.svg", "photo-b.svg"],
-      pdfs: [
-        { label: { ar: "ملف المواصفات", en: "Spec sheet" }, file: "sample-spec.pdf" },
-        { label: { ar: "ملف الأبعاد", en: "Dimensions" }, file: "sample-spec.pdf" }
-      ],
-      videos: [
-        {
-          label: { ar: "فيديو المنتج", en: "Product video" },
-          desc: { ar: "فيديو قصير يوضح المنتج من أكتر من زاوية.", en: "A short clip showing the product from a few angles." },
-          url: "https://example.com/video"
+          ]
         },
         {
-          label: { ar: "فيديو التفاصيل", en: "Detail video" },
-          desc: { ar: "لقطات قريبة للخامات والتفاصيل.", en: "Close-up shots of the materials and details." },
-          url: "https://example.com/video"
-        }
-      ]
-    },
-    {
-      id: "demo-04",
-      name: { ar: "رف حائط — موديل D4", en: "Wall shelf — model D4" },
-      desc: { ar: "رف خشبي بمقاسين مع مسامير تثبيت.", en: "Wooden shelf in two sizes with mounting screws." },
-      note: { ar: "منتج تجريبي — للتوضيح فقط، مش منتج حقيقي.", en: "Demo product — for illustration only, not a real product." },
-      cover: "demo-04.svg",
-      photos: ["demo-04.svg", "photo-a.svg", "photo-b.svg"],
-      pdfs: [
+          id: "power",
+          name: { ar: "باور", en: "Power" },
+          price: 1500,
+          desc: { ar: "لوحات ومآخذ وكابلات التغذية.", en: "Panels, sockets and feeder cables." },
+          pdfs: [
         { label: { ar: "ملف المواصفات", en: "Spec sheet" }, file: "sample-spec.pdf" }
-      ],
-      videos: [
+          ],
+          testimonials: ["testi-03.svg", "testi-01.svg"],
+          photos: ["demo-05.svg", "demo-06.svg", "demo-07.svg", "demo-08.svg", "demo-09.svg"],
+          lectures: [
         {
-          label: { ar: "فيديو المنتج", en: "Product video" },
-          desc: { ar: "فيديو قصير يوضح المنتج من أكتر من زاوية.", en: "A short clip showing the product from a few angles." },
-          url: "https://example.com/video"
-        }
-      ]
-    },
-    {
-      id: "demo-05",
-      name: { ar: "سجادة — موديل E5", en: "Rug — model E5" },
-      desc: { ar: "سجادة بمقاسات مختلفة وخامة ناعمة.", en: "Rug in several sizes with a soft pile." },
-      note: { ar: "منتج تجريبي — للتوضيح فقط، مش منتج حقيقي.", en: "Demo product — for illustration only, not a real product." },
-      cover: "demo-05.svg",
-      photos: ["demo-05.svg", "photo-a.svg", "photo-b.svg"],
-      pdfs: [
-        { label: { ar: "ملف المواصفات", en: "Spec sheet" }, file: "sample-spec.pdf" },
-        { label: { ar: "ملف الأبعاد", en: "Dimensions" }, file: "sample-spec.pdf" }
-      ],
-      videos: [
-        {
-          label: { ar: "فيديو المنتج", en: "Product video" },
-          desc: { ar: "فيديو قصير يوضح المنتج من أكتر من زاوية.", en: "A short clip showing the product from a few angles." },
-          url: "https://example.com/video"
-        }
-      ]
-    },
-    {
-      id: "demo-06",
-      name: { ar: "مرآة دائرية — موديل F6", en: "Round mirror — model F6" },
-      desc: { ar: "مرآة بإطار معدني رفيع.", en: "Mirror with a slim metal frame." },
-      note: { ar: "منتج تجريبي — للتوضيح فقط، مش منتج حقيقي.", en: "Demo product — for illustration only, not a real product." },
-      cover: "demo-06.svg",
-      photos: ["demo-06.svg", "photo-a.svg", "photo-b.svg"],
-      pdfs: [
-        { label: { ar: "ملف المواصفات", en: "Spec sheet" }, file: "sample-spec.pdf" }
-      ],
-      videos: [
-        {
-          label: { ar: "فيديو المنتج", en: "Product video" },
-          desc: { ar: "فيديو قصير يوضح المنتج من أكتر من زاوية.", en: "A short clip showing the product from a few angles." },
-          url: "https://example.com/video"
+          label: { ar: "محاضرة تعريفية", en: "Intro lecture" },
+          desc: { ar: "شرح مختصر للمحتوى.", en: "A short walkthrough of the content." },
+          url: "https://example.com/lecture"
         },
         {
-          label: { ar: "فيديو التفاصيل", en: "Detail video" },
-          desc: { ar: "لقطات قريبة للخامات والتفاصيل.", en: "Close-up shots of the materials and details." },
-          url: "https://example.com/video"
+          label: { ar: "محاضرة تفصيلية", en: "Detailed lecture" },
+          desc: { ar: "شرح أعمق بالتفاصيل.", en: "A deeper pass with the details." },
+          url: "https://example.com/lecture-2"
         }
-      ]
-    },
-    {
-      id: "demo-07",
-      name: { ar: "مكتب دراسة — موديل G7", en: "Study desk — model G7" },
-      desc: { ar: "مكتب بدرج جانبي ورف تحت المكتب.", en: "Desk with a side drawer and a shelf underneath." },
-      note: { ar: "منتج تجريبي — للتوضيح فقط، مش منتج حقيقي.", en: "Demo product — for illustration only, not a real product." },
-      cover: "demo-07.svg",
-      photos: ["demo-07.svg", "photo-a.svg", "photo-b.svg"],
-      pdfs: [
-        { label: { ar: "ملف المواصفات", en: "Spec sheet" }, file: "sample-spec.pdf" },
-        { label: { ar: "ملف الأبعاد", en: "Dimensions" }, file: "sample-spec.pdf" }
-      ],
-      videos: [
-        {
-          label: { ar: "فيديو المنتج", en: "Product video" },
-          desc: { ar: "فيديو قصير يوضح المنتج من أكتر من زاوية.", en: "A short clip showing the product from a few angles." },
-          url: "https://example.com/video"
-        }
-      ]
-    },
-    {
-      id: "demo-08",
-      name: { ar: "كرسي بلاستيك — موديل H8", en: "Plastic chair — model H8" },
-      desc: { ar: "كرسي بلاستيك خفيف سهل النقل.", en: "Light plastic chair that is easy to move." },
-      note: { ar: "منتج تجريبي — للتوضيح فقط، مش منتج حقيقي.", en: "Demo product — for illustration only, not a real product." },
-      cover: "demo-08.svg",
-      photos: ["demo-08.svg", "photo-a.svg", "photo-b.svg"],
-      pdfs: [
-        { label: { ar: "ملف المواصفات", en: "Spec sheet" }, file: "sample-spec.pdf" }
-      ],
-      videos: [
-        {
-          label: { ar: "فيديو المنتج", en: "Product video" },
-          desc: { ar: "فيديو قصير يوضح المنتج من أكتر من زاوية.", en: "A short clip showing the product from a few angles." },
-          url: "https://example.com/video"
-        }
-      ]
-    },
-    {
-      id: "demo-09",
-      name: { ar: "ستاند موبايل — موديل J9", en: "Phone stand — model J9" },
-      desc: { ar: "ستاند معدني بيتظبط على أكتر من زاوية.", en: "Metal stand that adjusts to several angles." },
-      note: { ar: "منتج تجريبي — للتوضيح فقط، مش منتج حقيقي.", en: "Demo product — for illustration only, not a real product." },
-      cover: "demo-09.svg",
-      photos: ["demo-09.svg", "photo-a.svg", "photo-b.svg"],
-      pdfs: [
-        { label: { ar: "ملف المواصفات", en: "Spec sheet" }, file: "sample-spec.pdf" },
-        { label: { ar: "ملف الأبعاد", en: "Dimensions" }, file: "sample-spec.pdf" }
-      ],
-      videos: [
-        {
-          label: { ar: "فيديو المنتج", en: "Product video" },
-          desc: { ar: "فيديو قصير يوضح المنتج من أكتر من زاوية.", en: "A short clip showing the product from a few angles." },
-          url: "https://example.com/video"
+          ]
         },
         {
-          label: { ar: "فيديو التفاصيل", en: "Detail video" },
-          desc: { ar: "لقطات قريبة للخامات والتفاصيل.", en: "Close-up shots of the materials and details." },
-          url: "https://example.com/video"
-        }
-      ]
-    },
-    {
-      id: "demo-10",
-      name: { ar: "صندوق تخزين — موديل K10", en: "Storage box — model K10" },
-      desc: { ar: "صندوق بغطاء متوفر بمقاسين.", en: "Box with a lid, available in two sizes." },
-      note: { ar: "منتج تجريبي — للتوضيح فقط، مش منتج حقيقي.", en: "Demo product — for illustration only, not a real product." },
-      cover: "demo-10.svg",
-      photos: ["demo-10.svg", "photo-a.svg", "photo-b.svg"],
-      pdfs: [
-        { label: { ar: "ملف المواصفات", en: "Spec sheet" }, file: "sample-spec.pdf" }
-      ],
-      videos: [
-        {
-          label: { ar: "فيديو المنتج", en: "Product video" },
-          desc: { ar: "فيديو قصير يوضح المنتج من أكتر من زاوية.", en: "A short clip showing the product from a few angles." },
-          url: "https://example.com/video"
-        }
-      ]
-    },
-    {
-      id: "demo-11",
-      name: { ar: "مروحة مكتب — موديل L11", en: "Desk fan — model L11" },
-      desc: { ar: "مروحة مكتب بثلاث سرعات.", en: "Desk fan with three speeds." },
-      note: { ar: "منتج تجريبي — للتوضيح فقط، مش منتج حقيقي.", en: "Demo product — for illustration only, not a real product." },
-      cover: "demo-11.svg",
-      photos: ["demo-11.svg", "photo-a.svg", "photo-b.svg"],
-      pdfs: [
+          id: "boards",
+          name: { ar: "لوحات توزيع", en: "Distribution boards" },
+          price: 900,
+          desc: { ar: "لوحات توزيع رئيسية وفرعية.", en: "Main and sub distribution boards." },
+          pdfs: [
         { label: { ar: "ملف المواصفات", en: "Spec sheet" }, file: "sample-spec.pdf" },
-        { label: { ar: "ملف الأبعاد", en: "Dimensions" }, file: "sample-spec.pdf" }
-      ],
-      videos: [
+        { label: { ar: "ملف التفاصيل", en: "Details sheet" }, file: "sample-spec.pdf" }
+          ],
+          testimonials: ["testi-01.svg", "testi-02.svg"],
+          photos: ["demo-07.svg", "demo-08.svg", "demo-09.svg"],
+          lectures: [
         {
-          label: { ar: "فيديو المنتج", en: "Product video" },
-          desc: { ar: "فيديو قصير يوضح المنتج من أكتر من زاوية.", en: "A short clip showing the product from a few angles." },
-          url: "https://example.com/video"
+          label: { ar: "محاضرة تعريفية", en: "Intro lecture" },
+          desc: { ar: "شرح مختصر للمحتوى.", en: "A short walkthrough of the content." },
+          url: "https://example.com/lecture"
         }
-      ]
-    },
-    {
-      id: "demo-12",
-      name: { ar: "طقم أدراج — موديل M12", en: "Drawer set — model M12" },
-      desc: { ar: "طقم أدراج بيتجمع فوق بعضه.", en: "Stackable drawer set." },
-      note: { ar: "منتج تجريبي — للتوضيح فقط، مش منتج حقيقي.", en: "Demo product — for illustration only, not a real product." },
-      cover: "demo-12.svg",
-      photos: ["demo-12.svg", "photo-a.svg", "photo-b.svg"],
-      pdfs: [
-        { label: { ar: "ملف المواصفات", en: "Spec sheet" }, file: "sample-spec.pdf" }
-      ],
-      videos: [
-        {
-          label: { ar: "فيديو المنتج", en: "Product video" },
-          desc: { ar: "فيديو قصير يوضح المنتج من أكتر من زاوية.", en: "A short clip showing the product from a few angles." },
-          url: "https://example.com/video"
+          ]
         },
         {
-          label: { ar: "فيديو التفاصيل", en: "Detail video" },
-          desc: { ar: "لقطات قريبة للخامات والتفاصيل.", en: "Close-up shots of the materials and details." },
-          url: "https://example.com/video"
+          id: "earthing",
+          name: { ar: "تأريض", en: "Earthing" },
+          price: 700,
+          desc: { ar: "شبكة تأريض واختبار المقاومة.", en: "Earthing network and resistance testing." },
+          pdfs: [
+        { label: { ar: "ملف المواصفات", en: "Spec sheet" }, file: "sample-spec.pdf" }
+          ],
+          testimonials: ["testi-02.svg", "testi-03.svg"],
+          photos: ["demo-09.svg", "demo-10.svg", "demo-11.svg", "demo-12.svg"],
+          lectures: [
+        {
+          label: { ar: "محاضرة تعريفية", en: "Intro lecture" },
+          desc: { ar: "شرح مختصر للمحتوى.", en: "A short walkthrough of the content." },
+          url: "https://example.com/lecture"
+        },
+        {
+          label: { ar: "محاضرة تفصيلية", en: "Detailed lecture" },
+          desc: { ar: "شرح أعمق بالتفاصيل.", en: "A deeper pass with the details." },
+          url: "https://example.com/lecture-2"
         }
+          ]
+        }
+        ]
+      },
+      {
+        id: "technical-office",
+        name: { ar: "مكتب فني", en: "Technical office" },
+        items: [
+        {
+          id: "panel-review",
+          name: { ar: "مراجعة لوحات", en: "Panel review" },
+          price: 2000,
+          desc: { ar: "مراجعة لوحات الكهرباء قبل التنفيذ.", en: "Review of electrical panels before execution." },
+          pdfs: [
+        { label: { ar: "ملف المواصفات", en: "Spec sheet" }, file: "sample-spec.pdf" }
+          ],
+          testimonials: ["testi-03.svg", "testi-01.svg"],
+          photos: ["demo-11.svg", "demo-12.svg", "photo-a.svg", "photo-b.svg", "demo-01.svg"],
+          lectures: [
+        {
+          label: { ar: "محاضرة تعريفية", en: "Intro lecture" },
+          desc: { ar: "شرح مختصر للمحتوى.", en: "A short walkthrough of the content." },
+          url: "https://example.com/lecture"
+        }
+          ]
+        },
+        {
+          id: "qty-takeoff",
+          name: { ar: "حصر كميات", en: "Quantity take-off" },
+          price: 1800,
+          desc: { ar: "حصر كميات الكهرباء من المخططات.", en: "Electrical quantity take-off from drawings." },
+          pdfs: [
+        { label: { ar: "ملف المواصفات", en: "Spec sheet" }, file: "sample-spec.pdf" },
+        { label: { ar: "ملف التفاصيل", en: "Details sheet" }, file: "sample-spec.pdf" }
+          ],
+          testimonials: ["testi-01.svg", "testi-02.svg"],
+          photos: ["photo-a.svg", "photo-b.svg", "demo-01.svg"],
+          lectures: [
+        {
+          label: { ar: "محاضرة تعريفية", en: "Intro lecture" },
+          desc: { ar: "شرح مختصر للمحتوى.", en: "A short walkthrough of the content." },
+          url: "https://example.com/lecture"
+        },
+        {
+          label: { ar: "محاضرة تفصيلية", en: "Detailed lecture" },
+          desc: { ar: "شرح أعمق بالتفاصيل.", en: "A deeper pass with the details." },
+          url: "https://example.com/lecture-2"
+        }
+          ]
+        }
+        ]
+      }
+      ]
+    },
+    {
+      id: "mechanical",
+      name: { ar: "ميكانيكا", en: "Mechanical" },
+      packages: [
+      {
+        id: "hvac",
+        name: { ar: "باكدج التكييف", en: "HVAC package" },
+        items: [
+        {
+          id: "central-ac",
+          name: { ar: "تكييف مركزي", en: "Central AC" },
+          price: 3500,
+          desc: { ar: "وحدات تكييف مركزي وشبكة مواسير.", en: "Central AC units and pipe network." },
+          pdfs: [
+        { label: { ar: "ملف المواصفات", en: "Spec sheet" }, file: "sample-spec.pdf" }
+          ],
+          testimonials: ["testi-02.svg", "testi-03.svg"],
+          photos: ["demo-01.svg", "demo-02.svg", "demo-03.svg", "demo-04.svg"],
+          lectures: [
+        {
+          label: { ar: "محاضرة تعريفية", en: "Intro lecture" },
+          desc: { ar: "شرح مختصر للمحتوى.", en: "A short walkthrough of the content." },
+          url: "https://example.com/lecture"
+        }
+          ]
+        },
+        {
+          id: "ducting",
+          name: { ar: "دكتات", en: "Ducting" },
+          price: 2200,
+          desc: { ar: "تصنيع وتركيب الدكتات والعزل.", en: "Duct fabrication, installation and insulation." },
+          pdfs: [
+        { label: { ar: "ملف المواصفات", en: "Spec sheet" }, file: "sample-spec.pdf" }
+          ],
+          testimonials: ["testi-03.svg", "testi-01.svg"],
+          photos: ["demo-03.svg", "demo-04.svg", "demo-05.svg", "demo-06.svg", "demo-07.svg"],
+          lectures: [
+        {
+          label: { ar: "محاضرة تعريفية", en: "Intro lecture" },
+          desc: { ar: "شرح مختصر للمحتوى.", en: "A short walkthrough of the content." },
+          url: "https://example.com/lecture"
+        },
+        {
+          label: { ar: "محاضرة تفصيلية", en: "Detailed lecture" },
+          desc: { ar: "شرح أعمق بالتفاصيل.", en: "A deeper pass with the details." },
+          url: "https://example.com/lecture-2"
+        }
+          ]
+        }
+        ]
+      },
+      {
+        id: "plumbing",
+        name: { ar: "باكدج السباكة", en: "Plumbing package" },
+        items: [
+        {
+          id: "supply-drain",
+          name: { ar: "تغذية وصرف", en: "Supply and drainage" },
+          price: 2600,
+          desc: { ar: "شبكات التغذية والصرف الداخلية.", en: "Internal supply and drainage networks." },
+          pdfs: [
+        { label: { ar: "ملف المواصفات", en: "Spec sheet" }, file: "sample-spec.pdf" },
+        { label: { ar: "ملف التفاصيل", en: "Details sheet" }, file: "sample-spec.pdf" }
+          ],
+          testimonials: ["testi-01.svg", "testi-02.svg"],
+          photos: ["demo-05.svg", "demo-06.svg", "demo-07.svg"],
+          lectures: [
+        {
+          label: { ar: "محاضرة تعريفية", en: "Intro lecture" },
+          desc: { ar: "شرح مختصر للمحتوى.", en: "A short walkthrough of the content." },
+          url: "https://example.com/lecture"
+        }
+          ]
+        },
+        {
+          id: "pumps",
+          name: { ar: "مضخات", en: "Pumps" },
+          price: 1900,
+          desc: { ar: "مضخات رفع واختبار تشغيل.", en: "Booster pumps and commissioning test." },
+          pdfs: [
+        { label: { ar: "ملف المواصفات", en: "Spec sheet" }, file: "sample-spec.pdf" }
+          ],
+          testimonials: ["testi-02.svg", "testi-03.svg"],
+          photos: ["demo-07.svg", "demo-08.svg", "demo-09.svg", "demo-10.svg"],
+          lectures: [
+        {
+          label: { ar: "محاضرة تعريفية", en: "Intro lecture" },
+          desc: { ar: "شرح مختصر للمحتوى.", en: "A short walkthrough of the content." },
+          url: "https://example.com/lecture"
+        },
+        {
+          label: { ar: "محاضرة تفصيلية", en: "Detailed lecture" },
+          desc: { ar: "شرح أعمق بالتفاصيل.", en: "A deeper pass with the details." },
+          url: "https://example.com/lecture-2"
+        }
+          ]
+        }
+        ]
+      },
+      {
+        id: "mech-office",
+        name: { ar: "مكتب فني ميكانيكا", en: "Mechanical technical office" },
+        items: [
+        {
+          id: "shop-drawings",
+          name: { ar: "شوب دروينج", en: "Shop drawings" },
+          price: 2400,
+          desc: { ar: "مخططات تنفيذية لأعمال الميكانيكا.", en: "Mechanical shop drawings." },
+          pdfs: [
+        { label: { ar: "ملف المواصفات", en: "Spec sheet" }, file: "sample-spec.pdf" }
+          ],
+          testimonials: ["testi-03.svg", "testi-01.svg"],
+          photos: ["demo-09.svg", "demo-10.svg", "demo-11.svg", "demo-12.svg", "photo-a.svg"],
+          lectures: [
+        {
+          label: { ar: "محاضرة تعريفية", en: "Intro lecture" },
+          desc: { ar: "شرح مختصر للمحتوى.", en: "A short walkthrough of the content." },
+          url: "https://example.com/lecture"
+        }
+          ]
+        }
+        ]
+      }
+      ]
+    },
+    {
+      id: "civil",
+      name: { ar: "مدني", en: "Civil" },
+      packages: [
+      {
+        id: "concrete",
+        name: { ar: "باكدج الخرسانة", en: "Concrete package" },
+        items: [
+        {
+          id: "concrete-works",
+          name: { ar: "أعمال خرسانية", en: "Concrete works" },
+          price: 4200,
+          desc: { ar: "شدات وصب ومعالجة الخرسانة.", en: "Formwork, pouring and curing." },
+          pdfs: [
+        { label: { ar: "ملف المواصفات", en: "Spec sheet" }, file: "sample-spec.pdf" },
+        { label: { ar: "ملف التفاصيل", en: "Details sheet" }, file: "sample-spec.pdf" }
+          ],
+          testimonials: ["testi-01.svg", "testi-02.svg"],
+          photos: ["demo-11.svg", "demo-12.svg", "photo-a.svg"],
+          lectures: [
+        {
+          label: { ar: "محاضرة تعريفية", en: "Intro lecture" },
+          desc: { ar: "شرح مختصر للمحتوى.", en: "A short walkthrough of the content." },
+          url: "https://example.com/lecture"
+        },
+        {
+          label: { ar: "محاضرة تفصيلية", en: "Detailed lecture" },
+          desc: { ar: "شرح أعمق بالتفاصيل.", en: "A deeper pass with the details." },
+          url: "https://example.com/lecture-2"
+        }
+          ]
+        },
+        {
+          id: "steel-formwork",
+          name: { ar: "حدادة ونجارة", en: "Steel and formwork" },
+          price: 3100,
+          desc: { ar: "حدادة تسليح ونجارة مسلحة.", en: "Rebar and formwork carpentry." },
+          pdfs: [
+        { label: { ar: "ملف المواصفات", en: "Spec sheet" }, file: "sample-spec.pdf" }
+          ],
+          testimonials: ["testi-02.svg", "testi-03.svg"],
+          photos: ["photo-a.svg", "photo-b.svg", "demo-01.svg", "demo-02.svg"],
+          lectures: [
+        {
+          label: { ar: "محاضرة تعريفية", en: "Intro lecture" },
+          desc: { ar: "شرح مختصر للمحتوى.", en: "A short walkthrough of the content." },
+          url: "https://example.com/lecture"
+        }
+          ]
+        }
+        ]
+      },
+      {
+        id: "finishing",
+        name: { ar: "باكدج التشطيبات", en: "Finishing package" },
+        items: [
+        {
+          id: "plaster-paint",
+          name: { ar: "محارة ودهانات", en: "Plaster and paint" },
+          price: 2800,
+          desc: { ar: "محارة ودهانات داخلية.", en: "Internal plaster and paint." },
+          pdfs: [
+        { label: { ar: "ملف المواصفات", en: "Spec sheet" }, file: "sample-spec.pdf" }
+          ],
+          testimonials: ["testi-03.svg", "testi-01.svg"],
+          photos: ["demo-01.svg", "demo-02.svg", "demo-03.svg", "demo-04.svg", "demo-05.svg"],
+          lectures: [
+        {
+          label: { ar: "محاضرة تعريفية", en: "Intro lecture" },
+          desc: { ar: "شرح مختصر للمحتوى.", en: "A short walkthrough of the content." },
+          url: "https://example.com/lecture"
+        },
+        {
+          label: { ar: "محاضرة تفصيلية", en: "Detailed lecture" },
+          desc: { ar: "شرح أعمق بالتفاصيل.", en: "A deeper pass with the details." },
+          url: "https://example.com/lecture-2"
+        }
+          ]
+        },
+        {
+          id: "tiling",
+          name: { ar: "بلاط وأرضيات", en: "Tiling and floors" },
+          price: 3300,
+          desc: { ar: "تركيب بلاط وأرضيات.", en: "Tiling and floor installation." },
+          pdfs: [
+        { label: { ar: "ملف المواصفات", en: "Spec sheet" }, file: "sample-spec.pdf" },
+        { label: { ar: "ملف التفاصيل", en: "Details sheet" }, file: "sample-spec.pdf" }
+          ],
+          testimonials: ["testi-01.svg", "testi-02.svg"],
+          photos: ["demo-03.svg", "demo-04.svg", "demo-05.svg"],
+          lectures: [
+        {
+          label: { ar: "محاضرة تعريفية", en: "Intro lecture" },
+          desc: { ar: "شرح مختصر للمحتوى.", en: "A short walkthrough of the content." },
+          url: "https://example.com/lecture"
+        }
+          ]
+        }
+        ]
+      },
+      {
+        id: "qs",
+        name: { ar: "حصر كميات", en: "Quantity survey" },
+        items: [
+        {
+          id: "civil-takeoff",
+          name: { ar: "حصر كميات مدني", en: "Civil take-off" },
+          price: 1500,
+          desc: { ar: "حصر كميات الأعمال المدنية.", en: "Civil works quantity take-off." },
+          pdfs: [
+        { label: { ar: "ملف المواصفات", en: "Spec sheet" }, file: "sample-spec.pdf" }
+          ],
+          testimonials: ["testi-02.svg", "testi-03.svg"],
+          photos: ["demo-05.svg", "demo-06.svg", "demo-07.svg", "demo-08.svg"],
+          lectures: [
+        {
+          label: { ar: "محاضرة تعريفية", en: "Intro lecture" },
+          desc: { ar: "شرح مختصر للمحتوى.", en: "A short walkthrough of the content." },
+          url: "https://example.com/lecture"
+        },
+        {
+          label: { ar: "محاضرة تفصيلية", en: "Detailed lecture" },
+          desc: { ar: "شرح أعمق بالتفاصيل.", en: "A deeper pass with the details." },
+          url: "https://example.com/lecture-2"
+        }
+          ]
+        }
+        ]
+      }
+      ]
+    },
+    {
+      id: "architectural",
+      name: { ar: "معماري", en: "Architectural" },
+      packages: [
+      {
+        id: "design",
+        name: { ar: "باكدج التصميم", en: "Design package" },
+        items: [
+        {
+          id: "arch-design",
+          name: { ar: "تصميم معماري", en: "Architectural design" },
+          price: 5000,
+          desc: { ar: "تصميم معماري كامل للمشروع.", en: "Full architectural design for the project." },
+          pdfs: [
+        { label: { ar: "ملف المواصفات", en: "Spec sheet" }, file: "sample-spec.pdf" }
+          ],
+          testimonials: ["testi-03.svg", "testi-01.svg"],
+          photos: ["demo-07.svg", "demo-08.svg", "demo-09.svg", "demo-10.svg", "demo-11.svg"],
+          lectures: [
+        {
+          label: { ar: "محاضرة تعريفية", en: "Intro lecture" },
+          desc: { ar: "شرح مختصر للمحتوى.", en: "A short walkthrough of the content." },
+          url: "https://example.com/lecture"
+        }
+          ]
+        },
+        {
+          id: "facades",
+          name: { ar: "واجهات", en: "Facades" },
+          price: 3800,
+          desc: { ar: "تصميم واجهات ومواد التشطيب.", en: "Facade design and finishing materials." },
+          pdfs: [
+        { label: { ar: "ملف المواصفات", en: "Spec sheet" }, file: "sample-spec.pdf" },
+        { label: { ar: "ملف التفاصيل", en: "Details sheet" }, file: "sample-spec.pdf" }
+          ],
+          testimonials: ["testi-01.svg", "testi-02.svg"],
+          photos: ["demo-09.svg", "demo-10.svg", "demo-11.svg"],
+          lectures: [
+        {
+          label: { ar: "محاضرة تعريفية", en: "Intro lecture" },
+          desc: { ar: "شرح مختصر للمحتوى.", en: "A short walkthrough of the content." },
+          url: "https://example.com/lecture"
+        },
+        {
+          label: { ar: "محاضرة تفصيلية", en: "Detailed lecture" },
+          desc: { ar: "شرح أعمق بالتفاصيل.", en: "A deeper pass with the details." },
+          url: "https://example.com/lecture-2"
+        }
+          ]
+        }
+        ]
+      },
+      {
+        id: "execution",
+        name: { ar: "باكدج التنفيذ", en: "Execution package" },
+        items: [
+        {
+          id: "working-drawings",
+          name: { ar: "مخططات تنفيذية", en: "Working drawings" },
+          price: 3000,
+          desc: { ar: "مخططات تنفيذية للمعماري.", en: "Architectural working drawings." },
+          pdfs: [
+        { label: { ar: "ملف المواصفات", en: "Spec sheet" }, file: "sample-spec.pdf" }
+          ],
+          testimonials: ["testi-02.svg", "testi-03.svg"],
+          photos: ["demo-11.svg", "demo-12.svg", "photo-a.svg", "photo-b.svg"],
+          lectures: [
+        {
+          label: { ar: "محاضرة تعريفية", en: "Intro lecture" },
+          desc: { ar: "شرح مختصر للمحتوى.", en: "A short walkthrough of the content." },
+          url: "https://example.com/lecture"
+        }
+          ]
+        },
+        {
+          id: "details",
+          name: { ar: "تفاصيل معمارية", en: "Architectural details" },
+          price: 2100,
+          desc: { ar: "تفاصيل تنفيذ للعناصر المعمارية.", en: "Execution details for architectural elements." },
+          pdfs: [
+        { label: { ar: "ملف المواصفات", en: "Spec sheet" }, file: "sample-spec.pdf" }
+          ],
+          testimonials: ["testi-03.svg", "testi-01.svg"],
+          photos: ["photo-a.svg", "photo-b.svg", "demo-01.svg", "demo-02.svg", "demo-03.svg"],
+          lectures: [
+        {
+          label: { ar: "محاضرة تعريفية", en: "Intro lecture" },
+          desc: { ar: "شرح مختصر للمحتوى.", en: "A short walkthrough of the content." },
+          url: "https://example.com/lecture"
+        },
+        {
+          label: { ar: "محاضرة تفصيلية", en: "Detailed lecture" },
+          desc: { ar: "شرح أعمق بالتفاصيل.", en: "A deeper pass with the details." },
+          url: "https://example.com/lecture-2"
+        }
+          ]
+        }
+        ]
+      },
+      {
+        id: "arch-office",
+        name: { ar: "مكتب فني معماري", en: "Architectural technical office" },
+        items: [
+        {
+          id: "drawing-review",
+          name: { ar: "مراجعة مخططات", en: "Drawing review" },
+          price: 1600,
+          desc: { ar: "مراجعة مخططات المعماري قبل التنفيذ.", en: "Review of architectural drawings before execution." },
+          pdfs: [
+        { label: { ar: "ملف المواصفات", en: "Spec sheet" }, file: "sample-spec.pdf" },
+        { label: { ar: "ملف التفاصيل", en: "Details sheet" }, file: "sample-spec.pdf" }
+          ],
+          testimonials: ["testi-01.svg", "testi-02.svg"],
+          photos: ["demo-01.svg", "demo-02.svg", "demo-03.svg"],
+          lectures: [
+        {
+          label: { ar: "محاضرة تعريفية", en: "Intro lecture" },
+          desc: { ar: "شرح مختصر للمحتوى.", en: "A short walkthrough of the content." },
+          url: "https://example.com/lecture"
+        }
+          ]
+        }
+        ]
+      }
       ]
     }
-  ]
+  ],
+
+  payments: {
+    title: { ar: "طرق الدفع", en: "Payment methods" },
+    methods: [
+      { label: { ar: "تفاصيل التحويل البنكي (مثال)", en: "Bank transfer details (demo)" }, type: "pdf", url: "sample-spec.pdf" },
+      { label: { ar: "لينك دفع أونلاين (مثال)", en: "Online payment link (demo)" }, type: "link", url: "https://example.com/pay" },
+      { label: { ar: "فودافون كاش — 01000000000 (مثال)", en: "Vodafone Cash — 01000000000 (demo)" }, type: "pdf", url: "sample-spec.pdf" }
+    ]
+  }
 };
