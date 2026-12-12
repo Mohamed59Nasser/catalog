@@ -154,19 +154,17 @@
       view.innerHTML = '<p class="empty">' + esc(t("notFound")) + ' <a href="index.html">' + esc(t("backHome")) + "</a></p>";
       return;
     }
+    var tone = Math.max(0, SECTIONS.indexOf(s)) % 4;
     var html = '<a class="back" href="index.html">' + esc(t("backHome")) + "</a>";
     html += '<h1 class="page-title">' + esc(pick(s.name)) + "</h1>";
     (s.packages || []).forEach(function (pkg) {
       html += '<section class="pkg"><h2 class="pkg__name">' + esc(pick(pkg.name)) + "</h2>";
       if (pkg.note) html += '<p class="pkg__note">' + esc(pick(pkg.note)) + "</p>";
-      html += '<div class="items">';
+      html += '<div class="tiles">';
       (pkg.items || []).forEach(function (it) {
-        html += '<a class="item" href="item.html?s=' + encodeURIComponent(s.id) + '&p=' + encodeURIComponent(pkg.id) + '&i=' + encodeURIComponent(it.id) + '">' +
-          '<span class="item__body">' +
-            '<span class="item__name">' + esc(pick(it.name)) + "</span>" +
-            '<span class="item__price">' + esc(priceText(it.price)) + "</span>" +
-          "</span>" +
-          '<span class="item__go" aria-hidden="true">' + (lang === "ar" ? "\u2039" : "\u203a") + "</span></a>";
+        html += '<a class="tile tile--' + tone + '" href="item.html?s=' + encodeURIComponent(s.id) + '&p=' + encodeURIComponent(pkg.id) + '&i=' + encodeURIComponent(it.id) + '">' +
+          '<span class="tile__name">' + esc(pick(it.name)) + "</span>" +
+          '<span class="tile__price">' + esc(priceText(it.price)) + "</span></a>";
       });
       html += "</div></section>";
     });
@@ -187,7 +185,7 @@
 
     var html = '<a class="back" href="section.html?s=' + encodeURIComponent(s.id) + '">' + esc(pick(s.name)) + "</a>";
     html += '<h1 class="page-title">' + esc(pick(it.name)) + "</h1>";
-    html += '<p class="item__price item__price--big">' + esc(priceText(it.price)) + "</p>";
+    html += '<p class="price-big">' + esc(priceText(it.price)) + "</p>";
     if (it.desc) html += '<p class="p-desc">' + esc(pick(it.desc)) + "</p>";
     if (it.note) html += '<p class="note">' + esc(pick(it.note)) + "</p>";
 
