@@ -2,16 +2,14 @@
   "use strict";
 
   var DATA = window.CATALOG || {};
-  var PRODUCTS = Array.isArray(DATA.products) ? DATA.products : [];
-  var KEY = "catalog-lang";
+  var SECTIONS = Array.isArray(DATA.sections) ? DATA.sections : [];
+  var LANG_KEY = "catalog-lang";
+  var UNLOCK_KEY = "catalog-unlocked";
   var lang = "ar";
 
   try {
-    var saved = localStorage.getItem(KEY);
+    var saved = localStorage.getItem(LANG_KEY);
     if (saved === "ar" || saved === "en") lang = saved;
-  } catch (e) {}
-
-  try {
     var qp = new URLSearchParams(window.location.search).get("lang");
     if (qp === "ar" || qp === "en") lang = qp;
   } catch (e) {}
@@ -19,37 +17,49 @@
   var T = {
     ar: {
       brand: "الكتالوج",
-      title: "المنتجات",
-      search: "ابحث عن منتج…",
-      noResults: "مفيش نتائج للبحث ده.",
-      noProducts: "لسه مفيش منتجات مضافة.",
-      back: "كل المنتجات",
-      photos: "صور المنتج",
+      sectionsTitle: "الأقسام",
+      gateHint: "اكتب الكود للدخول",
+      gateBtn: "دخول",
+      gateErr: "الكود غلط، جرب تاني.",
+      backHome: "الأقسام",
       pdfs: "ملفات PDF",
-      videos: "فيديوهات",
-      noPdf: "لسه مفيش ملفات للمنتج ده.",
-      noVideo: "لسه مفيش فيديو للمنتج ده.",
-      notFound: "المنتج ده مش موجود.",
-      lang: "EN",
-      wa: "كلمني على واتساب",
-      heroSub: "كل المنتجات في مكان واحد."
+      testimonials: "آراء العملاء",
+      photos: "صور المشاريع",
+      lectures: "المحاضرات",
+      noPdf: "لسه مفيش ملفات مضافة.",
+      noTesti: "لسه مفيش صور آراء.",
+      noPhotos: "لسه مفيش صور.",
+      noLectures: "لسه مفيش محاضرات.",
+      notFound: "الصفحة دي مش موجودة.",
+      itemsWord: "عنصر",
+      payments: "طرق الدفع",
+      openLink: "فتح اللينك",
+      downloadPdf: "تحميل الملف",
+      currency: "ج.م",
+      lang: "EN"
     },
     en: {
       brand: "Catalog",
-      title: "Products",
-      search: "Search products…",
-      noResults: "No products match that search.",
-      noProducts: "No products added yet.",
-      back: "All products",
-      photos: "Photos",
+      sectionsTitle: "Sections",
+      gateHint: "Enter the code to open",
+      gateBtn: "Enter",
+      gateErr: "Wrong code, try again.",
+      backHome: "Sections",
       pdfs: "PDF files",
-      videos: "Videos",
-      noPdf: "No files for this product yet.",
-      noVideo: "No video for this product yet.",
-      notFound: "That product was not found.",
-      lang: "ع",
-      wa: "Message on WhatsApp",
-      heroSub: "Every product in one place."
+      testimonials: "Customer testimonials",
+      photos: "Project photos",
+      lectures: "Lectures",
+      noPdf: "No files added yet.",
+      noTesti: "No testimonial photos yet.",
+      noPhotos: "No photos yet.",
+      noLectures: "No lectures yet.",
+      notFound: "That page does not exist.",
+      itemsWord: "items",
+      payments: "Payment methods",
+      openLink: "Open link",
+      downloadPdf: "Download",
+      currency: "EGP",
+      lang: "ع"
     }
   };
 
@@ -67,243 +77,236 @@
     });
   }
 
-  function findProduct(id) {
-    for (var i = 0; i < PRODUCTS.length; i++) {
-      if (String(PRODUCTS[i].id) === String(id)) return PRODUCTS[i];
+  function param(k) {
+    try { return new URLSearchParams(window.location.search).get(k); } catch (e) { return null; }
+  }
+
+  function byId(list, id) {
+    if (!Array.isArray(list)) return null;
+    for (var i = 0; i < list.length; i++) {
+      if (String(list[i].id) === String(id)) return list[i];
     }
     return null;
   }
 
-  function applyLang() {
-    var html = document.documentElement;
-    html.lang = lang;
-    html.dir = lang === "ar" ? "rtl" : "ltr";
-
-    var btn = document.getElementById("langBtn");
-    if (btn) btn.textContent = t("lang");
-
-    var brand = document.getElementById("brand");
-    if (brand) brand.textContent = (DATA.brand && pick(DATA.brand)) || t("brand");
-
-    var els = document.querySelectorAll("[data-i18n]");
-    for (var i = 0; i < els.length; i++) {
-      els[i].textContent = t(els[i].getAttribute("data-i18n"));
-    }
-    var phs = document.querySelectorAll("[data-i18n-ph]");
-    for (var j = 0; j < phs.length; j++) {
-      phs[j].setAttribute("placeholder", t(phs[j].getAttribute("data-i18n-ph")));
-    }
-
-    var back = document.getElementById("backLink");
-    if (back) back.textContent = t("back");
-
-    renderFoot();
-    render();
+  function priceText(v) {
+    if (v === null || v === undefined || v === "") return "";
+    var n = Number(v);
+    var s = isNaN(n) ? String(v) : n.toLocaleString("en-US");
+    return lang === "ar" ? s + " " + t("currency") : t("currency") + " " + s;
   }
 
-  function renderFoot() {
-    var foot = document.getElementById("foot");
-    if (!foot) return;
-    var wa = DATA.contact && DATA.contact.whatsapp;
-    if (!wa) { foot.innerHTML = ""; return; }
-    var digits = String(wa).replace(/[^0-9]/g, "");
-    foot.innerHTML = '<a href="https://wa.me/' + esc(digits) + '" target="_blank" rel="noopener">' + esc(t("wa")) + "</a>";
+  function countItems(section) {
+    var n = 0;
+    (section.packages || []).forEach(function (p) { n += (p.items || []).length; });
+    return n;
   }
 
-  function render() {
-    var page = document.body.getAttribute("data-page");
-    if (page === "product") renderProduct();
-    else if (page === "list") renderList();
-    else renderIndex();
+  function shotsHtml(list) {
+    var html = '<div class="shots">';
+    for (var i = 0; i < list.length; i++) {
+      html += '<a class="shot" href="' + esc(list[i]) + '" target="_blank" rel="noopener">' +
+        '<img src="' + esc(list[i]) + '" alt="" loading="lazy" width="300" height="300"></a>';
+    }
+    return html + "</div>";
   }
 
-  function renderList() {
-    var list = document.getElementById("list");
-    var emptyEl = document.getElementById("empty");
-    var qEl = document.getElementById("q");
-    var countEl = document.getElementById("count");
-    var subEl = document.getElementById("heroSub");
-    var q = qEl ? qEl.value.trim().toLowerCase() : "";
-    if (!list) return;
-    if (subEl) subEl.textContent = t("heroSub");
-
-    if (!PRODUCTS.length) {
-      list.innerHTML = "";
-      emptyEl.textContent = t("noProducts");
-      emptyEl.hidden = false;
-      if (countEl) countEl.textContent = "";
-      return;
+  function paymentsHtml() {
+    var p = DATA.payments;
+    if (!p || !Array.isArray(p.methods) || !p.methods.length) return "";
+    var html = '<section class="block pay"><h2 class="block__h">' + esc((p.title && pick(p.title)) || t("payments")) + "</h2>";
+    html += '<div class="links">';
+    for (var i = 0; i < p.methods.length; i++) {
+      var m = p.methods[i];
+      var isPdf = m.type === "pdf";
+      html += '<a class="pay__row" href="' + esc(m.url) + '"' + (isPdf ? " download" : ' target="_blank" rel="noopener"') + ">" +
+        '<span class="pay__icon" aria-hidden="true">' + (isPdf ? "↓" : "↗") + "</span>" +
+        '<span class="pay__body">' +
+          '<span class="pay__label">' + esc(pick(m.label)) + "</span>" +
+          '<span class="pay__type">' + esc(isPdf ? t("downloadPdf") : t("openLink")) + "</span>" +
+        "</span></a>";
     }
-
-    var html = "";
-    var shown = 0;
-    var chev = lang === "ar" ? "\u2039" : "\u203a";
-    for (var i = 0; i < PRODUCTS.length; i++) {
-      var p = PRODUCTS[i];
-      var name = pick(p.name);
-      var desc = pick(p.desc);
-      var hay = (name + " " + desc + " " + (p.id || "")).toLowerCase();
-      if (q && hay.indexOf(q) === -1) continue;
-      shown++;
-      html +=
-        '<a class="row" href="product.html?id=' + encodeURIComponent(p.id) + '">' +
-          '<span class="row__thumb"><img src="' + esc(p.cover || "placeholder.svg") + '" alt="' + esc(name) + '" loading="lazy" width="144" height="144"></span>' +
-          '<span class="row__body">' +
-            '<span class="row__name">' + esc(name) + "</span>" +
-            (desc ? '<span class="row__desc">' + esc(desc) + "</span>" : "") +
-          "</span>" +
-          '<span class="row__go" aria-hidden="true">' + chev + "</span>" +
-        "</a>";
-    }
-    list.innerHTML = html;
-    emptyEl.textContent = t("noResults");
-    emptyEl.hidden = shown > 0;
-    if (countEl) countEl.textContent = lang === "ar" ? shown + " منتج" : shown + " products";
-    document.title = ((DATA.brand && pick(DATA.brand)) || t("brand")) + " — " + t("title");
+    html += "</div></section>";
+    return html;
   }
 
-  function renderIndex() {
-    var grid = document.getElementById("grid");
-    var emptyEl = document.getElementById("empty");
-    var qEl = document.getElementById("q");
-    var q = qEl ? qEl.value.trim().toLowerCase() : "";
-    if (!grid) return;
-
-    if (!PRODUCTS.length) {
-      grid.innerHTML = "";
-      emptyEl.textContent = t("noProducts");
-      emptyEl.hidden = false;
-      return;
-    }
-
-    var html = "";
-    var shown = 0;
-    for (var i = 0; i < PRODUCTS.length; i++) {
-      var p = PRODUCTS[i];
-      var name = pick(p.name);
-      var desc = pick(p.desc);
-      var hay = (name + " " + desc + " " + (p.id || "")).toLowerCase();
-      if (q && hay.indexOf(q) === -1) continue;
-      shown++;
-      html +=
-        '<a class="card" href="product.html?id=' + encodeURIComponent(p.id) + '">' +
-          '<span class="card__media"><img src="' + esc(p.cover || "placeholder.svg") + '" alt="' + esc(name) + '" loading="lazy" width="400" height="400"></span>' +
-          '<span class="card__body">' +
-            '<span class="card__name">' + esc(name) + "</span>" +
-            (desc ? '<span class="card__desc">' + esc(desc) + "</span>" : "") +
-          "</span>" +
-        "</a>";
-    }
-    grid.innerHTML = html;
-    emptyEl.textContent = t("noResults");
-    emptyEl.hidden = shown > 0;
-    document.title = ((DATA.brand && pick(DATA.brand)) || t("brand")) + " — " + t("title");
-  }
-
-  function renderProduct() {
-    var root = document.getElementById("product");
-    if (!root) return;
-    var id = null;
-    try { id = new URLSearchParams(window.location.search).get("id"); } catch (e) {}
-    var p = findProduct(id);
-
-    if (!p) {
-      root.innerHTML = '<p class="empty">' + esc(t("notFound")) + ' <a href="index.html">' + esc(t("back")) + "</a></p>";
-      document.title = t("notFound");
-      return;
-    }
-
-    var name = pick(p.name);
-    var desc = pick(p.desc);
-    var note = pick(p.note);
-    var photos = (p.photos && p.photos.length) ? p.photos : [p.cover || "placeholder.svg"];
-
-    var html = '<h1 class="p-title">' + esc(name) + "</h1>";
-    if (desc) html += '<p class="p-desc">' + esc(desc) + "</p>";
-    if (note) html += '<p class="note">' + esc(note) + "</p>";
-
-    html += '<div class="gallery">';
-    html += '<img class="gallery__main" id="mainPhoto" src="' + esc(photos[0]) + '" alt="' + esc(name) + '" width="800" height="600">';
-    if (photos.length > 1) {
-      html += '<div class="gallery__thumbs">';
-      for (var i = 0; i < photos.length; i++) {
-        html += '<button class="thumb' + (i === 0 ? " is-active" : "") + '" type="button" data-src="' + esc(photos[i]) + '">' +
-          '<img src="' + esc(photos[i]) + '" alt="" loading="lazy" width="120" height="120"></button>';
-      }
-      html += "</div>";
+  function renderHome() {
+    var view = document.getElementById("view");
+    var html = '<h1 class="page-title">' + esc(t("sectionsTitle")) + "</h1>";
+    if (DATA.demoNote) html += '<p class="note">' + esc(pick(DATA.demoNote)) + "</p>";
+    html += '<div class="sections">';
+    for (var i = 0; i < SECTIONS.length; i++) {
+      var s = SECTIONS[i];
+      html += '<a class="stile stile--' + (i % 4) + '" href="section.html?s=' + encodeURIComponent(s.id) + '">' +
+        '<span class="stile__name">' + esc(pick(s.name)) + "</span>" +
+        '<span class="stile__meta">' + esc(countItems(s) + " " + t("itemsWord")) + "</span></a>";
     }
     html += "</div>";
+    html += paymentsHtml();
+    view.innerHTML = html;
+    document.title = (DATA.brand && pick(DATA.brand)) || t("brand");
+  }
+
+  function renderSection() {
+    var view = document.getElementById("view");
+    var s = byId(SECTIONS, param("s"));
+    if (!s) {
+      view.innerHTML = '<p class="empty">' + esc(t("notFound")) + ' <a href="index.html">' + esc(t("backHome")) + "</a></p>";
+      return;
+    }
+    var html = '<a class="back" href="index.html">' + esc(t("backHome")) + "</a>";
+    html += '<h1 class="page-title">' + esc(pick(s.name)) + "</h1>";
+    (s.packages || []).forEach(function (pkg) {
+      html += '<section class="pkg"><h2 class="pkg__name">' + esc(pick(pkg.name)) + "</h2>";
+      if (pkg.note) html += '<p class="pkg__note">' + esc(pick(pkg.note)) + "</p>";
+      html += '<div class="items">';
+      (pkg.items || []).forEach(function (it) {
+        html += '<a class="item" href="item.html?s=' + encodeURIComponent(s.id) + '&p=' + encodeURIComponent(pkg.id) + '&i=' + encodeURIComponent(it.id) + '">' +
+          '<span class="item__body">' +
+            '<span class="item__name">' + esc(pick(it.name)) + "</span>" +
+            '<span class="item__price">' + esc(priceText(it.price)) + "</span>" +
+          "</span>" +
+          '<span class="item__go" aria-hidden="true">' + (lang === "ar" ? "\u2039" : "\u203a") + "</span></a>";
+      });
+      html += "</div></section>";
+    });
+    html += paymentsHtml();
+    view.innerHTML = html;
+    document.title = pick(s.name);
+  }
+
+  function renderItem() {
+    var view = document.getElementById("view");
+    var s = byId(SECTIONS, param("s"));
+    var pkg = s ? byId(s.packages, param("p")) : null;
+    var it = pkg ? byId(pkg.items, param("i")) : null;
+    if (!it) {
+      view.innerHTML = '<p class="empty">' + esc(t("notFound")) + ' <a href="index.html">' + esc(t("backHome")) + "</a></p>";
+      return;
+    }
+
+    var html = '<a class="back" href="section.html?s=' + encodeURIComponent(s.id) + '">' + esc(pick(s.name)) + "</a>";
+    html += '<h1 class="page-title">' + esc(pick(it.name)) + "</h1>";
+    html += '<p class="item__price item__price--big">' + esc(priceText(it.price)) + "</p>";
+    if (it.desc) html += '<p class="p-desc">' + esc(pick(it.desc)) + "</p>";
+    if (it.note) html += '<p class="note">' + esc(pick(it.note)) + "</p>";
 
     html += '<section class="block"><h2 class="block__h">' + esc(t("pdfs")) + "</h2>";
-    if (p.pdfs && p.pdfs.length) {
+    if (it.pdfs && it.pdfs.length) {
       html += '<div class="links">';
-      for (var k = 0; k < p.pdfs.length; k++) {
-        var f = p.pdfs[k];
-        html += '<a class="btn" href="' + esc(f.file) + '" download>' +
-          '<span class="btn__icon">↓</span>' + esc(pick(f.label) || f.file) + "</a>";
-      }
+      it.pdfs.forEach(function (f) {
+        html += '<a class="btn" href="' + esc(f.file) + '" download><span class="btn__icon" aria-hidden="true">↓</span>' + esc(pick(f.label) || f.file) + "</a>";
+      });
       html += "</div>";
     } else {
       html += '<p class="empty">' + esc(t("noPdf")) + "</p>";
     }
     html += "</section>";
 
-    html += '<section class="block"><h2 class="block__h">' + esc(t("videos")) + "</h2>";
-    if (p.videos && p.videos.length) {
+    html += '<section class="block"><h2 class="block__h">' + esc(t("testimonials")) + "</h2>";
+    html += (it.testimonials && it.testimonials.length) ? shotsHtml(it.testimonials) : '<p class="empty">' + esc(t("noTesti")) + "</p>";
+    html += "</section>";
+
+    html += '<section class="block"><h2 class="block__h">' + esc(t("photos")) + "</h2>";
+    html += (it.photos && it.photos.length) ? shotsHtml(it.photos) : '<p class="empty">' + esc(t("noPhotos")) + "</p>";
+    html += "</section>";
+
+    html += '<section class="block"><h2 class="block__h">' + esc(t("lectures")) + "</h2>";
+    if (it.lectures && it.lectures.length) {
       html += '<div class="links">';
-      for (var m = 0; m < p.videos.length; m++) {
-        var v = p.videos[m];
-        var vlabel = pick(v.label) || pick(v.desc) || t("videos");
-        var vdesc = pick(v.desc);
-        html += '<a class="vitem" href="' + esc(v.url) + '" target="_blank" rel="noopener">' +
-          '<span class="vitem__play" aria-hidden="true">▶</span>' +
-          '<span class="vitem__text">' +
-            '<span class="vitem__label">' + esc(vlabel) + "</span>" +
-            (vdesc ? '<span class="vitem__desc">' + esc(vdesc) + "</span>" : "") +
-          "</span>" +
-        "</a>";
-      }
+      it.lectures.forEach(function (v) {
+        html += '<a class="lec" href="' + esc(v.url) + '" target="_blank" rel="noopener">' +
+          '<span class="lec__play" aria-hidden="true">▶</span>' +
+          '<span class="lec__body">' +
+            '<span class="lec__label">' + esc(pick(v.label) || v.url) + "</span>" +
+            (pick(v.desc) ? '<span class="lec__desc">' + esc(pick(v.desc)) + "</span>" : "") +
+          "</span></a>";
+      });
       html += "</div>";
     } else {
-      html += '<p class="empty">' + esc(t("noVideo")) + "</p>";
+      html += '<p class="empty">' + esc(t("noLectures")) + "</p>";
     }
     html += "</section>";
 
-    root.innerHTML = html;
-    document.title = name;
+    html += paymentsHtml();
+    view.innerHTML = html;
+    document.title = pick(it.name);
+  }
 
-    var main = document.getElementById("mainPhoto");
-    var thumbs = document.querySelectorAll(".thumb");
-    for (var n = 0; n < thumbs.length; n++) {
-      thumbs[n].addEventListener("click", function () {
-        var src = this.getAttribute("data-src");
-        if (main && src) main.src = src;
-        var act = document.querySelector(".thumb.is-active");
-        if (act) act.classList.remove("is-active");
-        this.classList.add("is-active");
+  function render() {
+    var page = document.body.getAttribute("data-page");
+    if (page === "section") renderSection();
+    else if (page === "item") renderItem();
+    else renderHome();
+  }
+
+  function isUnlocked() {
+    try { return sessionStorage.getItem(UNLOCK_KEY) === "1"; } catch (e) { return false; }
+  }
+
+  function codeMatches(v) {
+    return String(v).trim() === String(DATA.passcode == null ? "" : DATA.passcode).trim();
+  }
+
+  function showApp() {
+    var gate = document.getElementById("gate");
+    var app = document.getElementById("app");
+    if (gate) gate.hidden = true;
+    if (app) app.hidden = false;
+    render();
+  }
+
+  function wireGate() {
+    var brand = document.getElementById("gateBrand");
+    var hint = document.getElementById("gateHint");
+    var btn = document.getElementById("gateBtn");
+    var err = document.getElementById("gateErr");
+    var form = document.getElementById("gateForm");
+    var input = document.getElementById("gateInput");
+    if (brand) brand.textContent = (DATA.brand && pick(DATA.brand)) || t("brand");
+    if (hint) hint.textContent = t("gateHint");
+    if (btn) btn.textContent = t("gateBtn");
+    if (err) err.textContent = t("gateErr");
+    if (form) {
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (codeMatches(input.value)) {
+          try { sessionStorage.setItem(UNLOCK_KEY, "1"); } catch (e2) {}
+          showApp();
+        } else if (err) {
+          err.hidden = false;
+          input.value = "";
+          input.focus();
+        }
+      });
+    }
+  }
+
+  function wireLang() {
+    var btn = document.getElementById("langBtn");
+    if (btn) {
+      btn.textContent = t("lang");
+      btn.addEventListener("click", function () {
+        lang = lang === "ar" ? "en" : "ar";
+        try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+        var b = document.getElementById("brand");
+        if (b) b.textContent = (DATA.brand && pick(DATA.brand)) || t("brand");
+        btn.textContent = t("lang");
+        render();
       });
     }
   }
 
   document.addEventListener("DOMContentLoaded", function () {
-    applyLang();
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+    var brand = document.getElementById("brand");
+    if (brand) brand.textContent = (DATA.brand && pick(DATA.brand)) || t("brand");
 
-    var btn = document.getElementById("langBtn");
-    if (btn) {
-      btn.addEventListener("click", function () {
-        lang = lang === "ar" ? "en" : "ar";
-        try { localStorage.setItem(KEY, lang); } catch (e) {}
-        applyLang();
-      });
-    }
-
-    var qEl = document.getElementById("q");
-    if (qEl) {
-      qEl.addEventListener("input", function () {
-        var keep = qEl.value;
-        render();
-        qEl.value = keep;
-      });
-    }
+    wireLang();
+    if (isUnlocked()) showApp();
+    else wireGate();
   });
 })();
