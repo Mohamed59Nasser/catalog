@@ -58,13 +58,15 @@ a{color:inherit}
 .pkg{margin:0 0 26px}
 .pkg__name{font-size:15px;font-weight:700;margin:0 0 8px;color:#3a3f47}
 .pkg__note{color:var(--muted);font-size:13px;margin:-4px 0 8px}
-.items{display:flex;flex-direction:column;gap:8px}
-.item{display:flex;align-items:center;gap:10px;padding:11px 14px;border:1px solid var(--line);border-radius:12px;text-decoration:none;background:#fff}
-.item__body{flex:1;min-width:0}
-.item__name{display:block;font-weight:600;font-size:15px;line-height:1.4}
-.item__price{display:block;color:var(--muted);font-size:12.5px;margin-top:1px}
-.item__price--big{font-size:14px;color:#3a3f47;margin:0 0 6px}
-.item__go{color:var(--muted);font-size:18px;line-height:1;padding:0 2px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{display:flex;flex-direction:column;justify-content:space-between;min-height:96px;padding:14px;border-radius:14px;border:1px solid var(--line);background:#fff;text-decoration:none}
+.tile__name{font-weight:600;font-size:14.5px;line-height:1.4}
+.tile__price{color:var(--muted);font-size:12.5px;margin-top:10px}
+.tile--0{background:#eef4ff;border-color:#dbe5f6}
+.tile--1{background:#eef7f1;border-color:#d8e8de}
+.tile--2{background:#fdf4ec;border-color:#f0e2d2}
+.tile--3{background:#f4f0fb;border-color:#e3dbf2}
+.price-big{font-size:14px;color:#3a3f47;margin:0 0 6px}
 
 /* blocks */
 .block{margin:26px 0 0}
