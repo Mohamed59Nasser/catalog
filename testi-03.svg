@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800" role="img" aria-label="Demo testimonial photo">
+  <rect width="600" height="800" fill="#eceef2"/>
+  <rect x="40" y="40" width="520" height="720" rx="22" fill="#ffffff" stroke="#dfe3ea" stroke-width="4"/>
+  <circle cx="110" cy="120" r="34" fill="#e3e7ee"/>
+  <rect x="160" y="100" width="200" height="16" rx="8" fill="#e3e7ee"/>
+  <rect x="160" y="126" width="120" height="12" rx="6" fill="#eef0f4"/>
+  <rect x="80" y="200" width="440" height="14" rx="7" fill="#e9ecf1"/>
+  <rect x="80" y="232" width="400" height="14" rx="7" fill="#e9ecf1"/>
+  <rect x="80" y="264" width="420" height="14" rx="7" fill="#e9ecf1"/>
+  <rect x="80" y="296" width="260" height="14" rx="7" fill="#e9ecf1"/>
+  <rect x="80" y="360" width="440" height="200" rx="14" fill="#f2f4f7"/>
+  <rect x="80" y="600" width="300" height="14" rx="7" fill="#e9ecf1"/>
+  <rect x="80" y="632" width="200" height="14" rx="7" fill="#e9ecf1"/>
+  <text x="300" y="700" text-anchor="middle" font-family="system-ui, Arial, sans-serif" font-size="22" letter-spacing="4" fill="#9aa1ac">DEMO 03</text>
+</svg>
