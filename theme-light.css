@@ -1,0 +1,48 @@
+/* Light variant: load AFTER styles.css. Same layout, same motion, warm paper palette. */
+:root{
+  --bg:#F6F4EF;
+  --bg-2:#EFEBE3;
+  --surface:#FFFFFF;
+  --surface-2:#FBF9F5;
+  --line:rgba(18,21,26,.10);
+  --line-2:rgba(18,21,26,.20);
+  --text:#14171C;
+  --muted:#5A6270;
+  --dim:#7C8492;
+  --accent:#B4732A;
+  --accent-2:#C98A3D;
+  --accent-soft:rgba(180,115,42,.10);
+}
+body{background:var(--bg);color:var(--text)}
+.grain{opacity:.035;mix-blend-mode:multiply}
+.nav{background:color-mix(in srgb, var(--bg) 78%, transparent)}
+.nav__lang:hover{background:var(--accent-soft)}
+.hero::before{background:radial-gradient(circle at 50% 50%, rgba(180,115,42,.13), transparent 62%)}
+.orb{background:radial-gradient(circle at 32% 24%, rgba(180,115,42,.10), transparent 58%);border-color:var(--line)}
+.orb::before{border-color:rgba(18,21,26,.16)}
+.orb::after{border-color:rgba(180,115,42,.28);box-shadow:inset 0 0 70px -18px rgba(180,115,42,.35)}
+.orb__grid{background-image:linear-gradient(rgba(18,21,26,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(18,21,26,.06) 1px,transparent 1px)}
+.stile{
+  background:radial-gradient(120% 130% at 100% 0%, var(--tone, rgba(180,115,42,.07)), transparent 58%),
+             linear-gradient(180deg,#FFFFFF,#FAF8F4);
+  box-shadow:0 1px 0 rgba(255,255,255,.9) inset, 0 18px 40px -32px rgba(20,23,28,.45);
+}
+.stile__wm{color:rgba(18,21,26,.05)}
+.stile:hover .stile__wm{color:rgba(180,115,42,.12)}
+.stile::before{background:radial-gradient(340px circle at var(--mx,50%) var(--my,50%), rgba(180,115,42,.10), transparent 62%)}
+.tile:hover{background:rgba(18,21,26,.025)}
+.btn,.pay__row,.lec{background:rgba(18,21,26,.02)}
+.card{background:linear-gradient(180deg,#FFFFFF,#FBF9F5);box-shadow:0 24px 50px -40px rgba(20,23,28,.6)}
+.gate{background:radial-gradient(120% 90% at 50% -10%,#FFFDF8 0%,var(--bg) 60%)}
+.gate__glow{background:radial-gradient(circle at 50% 50%, rgba(180,115,42,.16), transparent 62%)}
+.gate__box{background:linear-gradient(180deg,#FFFFFF,#FBF9F5);box-shadow:0 30px 80px -40px rgba(20,23,28,.35), inset 0 1px 0 #fff}
+.gate__input{background:#fff;border-color:var(--line-2)}
+.gate__input:focus{background:#fff}
+.note{background:rgba(18,21,26,.015)}
+.shot{background:#EFEBE3}
+
+/* restrained tints: no pastel cards on light */
+.stile--0{--tone:rgba(180,115,42,.07)}
+.stile--1{--tone:rgba(80,130,190,.06)}
+.stile--2{--tone:rgba(90,160,130,.06)}
+.stile--3{--tone:rgba(150,110,175,.06)}
